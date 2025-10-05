@@ -68,12 +68,15 @@ find_package(TileFirst REQUIRED CONFIG
   PATHS ${TILEFIRST_DIR}/lib/cmake/TileFirst
 )
 include_directories(SYSTEM ${TILEFIRST_INCLUDE_DIRS})
+include_directories(SYSTEM ${SANDBOX_MLIR_INCLUDE_DIRS})
 if(APPLE)
     file(GLOB T1_LIBS "${TILEFIRST_LIB_DIR}/*.dylib")
 else()
     file(GLOB T1_LIBS "${TILEFIRST_LIB_DIR}/*.so")
 endif()
 set_property(GLOBAL APPEND PROPERTY CINM_DEPENDENCY_LIBS ${T1_LIBS})
+get_property(sandbox_dialect_libs GLOBAL PROPERTY SANDBOX_MLIR_DIALECT_LIBS)
+set_property(GLOBAL APPEND PROPERTY CINM_DEPENDENCY_LIBS ${sandbox_dialect_libs})
 
 # Find MLIR.
 find_package(MLIR REQUIRED CONFIG)
